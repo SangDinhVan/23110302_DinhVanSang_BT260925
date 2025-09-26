@@ -1,0 +1,41 @@
+# ==== TYPES ====
+type Category { id: ID! name: String! }
+
+
+type Product { id: ID! name: String! price: Float! category: Category! }
+
+
+type AppUser { id: ID! username: String! email: String! }
+
+
+# ==== INPUTS ====
+input CategoryInput { id: ID name: String! }
+input ProductInput { id: ID name: String! price: Float! categoryId: ID! }
+input AppUserInput { id: ID username: String! email: String! }
+
+
+# ==== QUERIES ====
+type Query {
+productsByPriceAsc: [Product!]!
+productsByCategory(categoryId: ID!): [Product!]!
+categories: [Category!]!
+category(id: ID!): Category
+users: [AppUser!]!
+user(id: ID!): AppUser
+products: [Product!]!
+product(id: ID!): Product
+}
+
+
+# ==== MUTATIONS (CRUD) ====
+type Mutation {
+createCategory(input: CategoryInput!): Category!
+updateCategory(input: CategoryInput!): Category!
+deleteCategory(id: ID!): Boolean!
+createProduct(input: ProductInput!): Product!
+updateProduct(input: ProductInput!): Product!
+deleteProduct(id: ID!): Boolean!
+createUser(input: AppUserInput!): AppUser!
+updateUser(input: AppUserInput!): AppUser!
+deleteUser(id: ID!): Boolean!
+}

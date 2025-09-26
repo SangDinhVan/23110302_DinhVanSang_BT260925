@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>GraphQL CRUD Examples</title>
+</head>
+<body>
+<h2>Create Category</h2>
+<button onclick="createCategory()">Create 'Tablet'</button>
+<pre id="out"></pre>
+
+
+<script>
+    async function gql(query, variables={}){
+        const res = await fetch(/*[[${#httpServletRequest.getContextPath()}]]*/'/graphql', {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ query, variables })
+        });
+        return res.json();
+    }
+
+
+    async function createCategory(){
+        const mutation = `mutation($name:String!){ createCategory(input:{name:$name}){ id name } }`;
+        const json = await gql(mutation, { name: 'Tablet' });
+        document.getElementById('out').textContent = JSON.stringify(json, null, 2);
+    }
+</script>
+</body>
+</html>
